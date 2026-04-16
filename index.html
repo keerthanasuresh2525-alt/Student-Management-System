@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html ng-app="studentApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration Module</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <!-- Firebase -->
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body ng-controller="StudentController">
+
+<div class="container mt-5">
+    <h2 class="text-center">Student Registration Module</h2>
+
+    <!-- Student Form -->
+    <form name="studentForm" ng-submit="saveStudent()" novalidate>
+        
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" class="form-control" ng-model="student.name" required>
+            <small class="text-danger" ng-show="studentForm.$submitted && studentForm.$invalid">
+                Name is required
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label>USN</label>
+            <input type="text" class="form-control" ng-model="student.usn" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-control" ng-model="student.email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Course</label>
+            <input type="text" class="form-control" ng-model="student.course" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            {{ editMode ? 'Update' : 'Register' }}
+        </button>
+    </form>
+
+    <hr>
+
+    <!-- Student Table -->
+    <h4>Registered Students</h4>
+
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>USN</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tbody>
+    <tr ng-repeat="student in students">
+        <td>{{ student.data.name }}</td>
+        <td>{{ student.data.usn }}</td>
+        <td>{{ student.data.email }}</td>
+        <td>{{ student.data.course }}</td>
+        <td>
+            <button class="btn btn-warning btn-sm"
+                    ng-click="editStudent(student)">Edit</button>
+
+            <button class="btn btn-danger btn-sm"
+                    ng-click="deleteStudent(student.id)">Delete</button>
+        </td>
+    </tr>
+</tbody>
+    </td>
+</tr>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
